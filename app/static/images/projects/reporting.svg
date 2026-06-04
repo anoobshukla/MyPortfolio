@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="FastAPI reporting dashboard">
+  <rect width="900" height="520" fill="#f7f4ef"/>
+  <rect x="80" y="70" width="740" height="380" rx="22" fill="#101418"/>
+  <rect x="120" y="115" width="220" height="90" rx="12" fill="#1d8a8a"/>
+  <rect x="120" y="235" width="220" height="160" rx="12" fill="#f7f4ef" opacity=".92"/>
+  <path d="M405 370V210M505 370V155M605 370V250M705 370V125" stroke="#c67b35" stroke-width="38" stroke-linecap="round"/>
+  <text x="135" y="172" fill="#fff" font-family="Arial" font-size="34" font-weight="700">80% faster</text>
+</svg>

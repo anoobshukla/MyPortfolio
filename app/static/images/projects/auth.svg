@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="OTP authentication service">
+  <rect width="900" height="520" fill="#101418"/>
+  <rect x="260" y="90" width="380" height="340" rx="28" fill="#f7f4ef"/>
+  <path d="M350 230v-45c0-58 42-100 100-100s100 42 100 100v45" fill="none" stroke="#1d8a8a" stroke-width="28" stroke-linecap="round"/>
+  <rect x="320" y="220" width="260" height="150" rx="20" fill="#101418"/>
+  <circle cx="450" cy="292" r="28" fill="#c67b35"/>
+  <path d="M450 318v42" stroke="#c67b35" stroke-width="14" stroke-linecap="round"/>
+</svg>

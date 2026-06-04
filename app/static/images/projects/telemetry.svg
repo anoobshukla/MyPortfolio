@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Network telemetry ingestion">
+  <rect width="900" height="520" fill="#101418"/>
+  <g fill="#f7f4ef">
+    <circle cx="180" cy="260" r="58"/>
+    <circle cx="450" cy="150" r="58"/>
+    <circle cx="450" cy="370" r="58"/>
+    <circle cx="720" cy="260" r="58"/>
+  </g>
+  <g stroke="#1d8a8a" stroke-width="12" stroke-linecap="round">
+    <path d="M235 240l160-66M235 280l160 66M505 174l160 66M505 346l160-66"/>
+  </g>
+  <path d="M145 420c145-55 455 75 610-40" fill="none" stroke="#c67b35" stroke-width="12" stroke-linecap="round"/>
+</svg>

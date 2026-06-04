@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Web scraping automation">
+  <rect width="900" height="520" fill="#f7f4ef"/>
+  <rect x="70" y="85" width="340" height="260" rx="20" fill="#101418"/>
+  <rect x="490" y="85" width="340" height="260" rx="20" fill="#101418"/>
+  <path d="M410 215h80" stroke="#1d8a8a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M462 185l40 30-40 30" fill="none" stroke="#1d8a8a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#f7f4ef" stroke-width="12" stroke-linecap="round">
+    <path d="M125 150h220M125 205h160M125 260h210"/>
+    <path d="M545 150h220M545 205h160M545 260h210"/>
+  </g>
+  <rect x="260" y="385" width="380" height="54" rx="27" fill="#c67b35"/>
+</svg>

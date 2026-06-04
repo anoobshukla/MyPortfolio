@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="CPCB data extraction and SQL reporting">
+  <rect width="900" height="520" fill="#f7f4ef"/>
+  <rect x="110" y="90" width="260" height="340" rx="20" fill="#101418"/>
+  <rect x="530" y="90" width="260" height="340" rx="20" fill="#101418"/>
+  <path d="M370 260h160" stroke="#1d8a8a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M490 220l55 40-55 40" fill="none" stroke="#1d8a8a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#c67b35">
+    <rect x="150" y="150" width="180" height="36" rx="8"/>
+    <rect x="150" y="220" width="145" height="36" rx="8"/>
+    <rect x="150" y="290" width="165" height="36" rx="8"/>
+  </g>
+  <g fill="#f7f4ef">
+    <rect x="575" y="150" width="170" height="40" rx="8"/>
+    <rect x="575" y="220" width="170" height="40" rx="8"/>
+    <rect x="575" y="290" width="170" height="40" rx="8"/>
+  </g>
+</svg>

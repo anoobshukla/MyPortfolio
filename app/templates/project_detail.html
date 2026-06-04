@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} | {{ profile.name }}{% endblock %}
+{% block description %}{{ project.problem }}{% endblock %}
+
+{% block content %}
+<section class="section-shell min-h-screen py-28">
+  <a class="nav-link" href="/#projects">← Back to projects</a>
+  <div class="mt-8 grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+    <div>
+      <p class="eyebrow">{{ project.category }}</p>
+      <h1 class="section-title mt-3">{{ project.title }}</h1>
+      <img src="{{ project.image }}" alt="{{ project.title }} visual" class="mt-8 w-full rounded-lg border border-ink/10 object-cover dark:border-paper/10" />
+    </div>
+    <div class="space-y-5">
+      <article class="card"><h2 class="card-title">Problem</h2><p class="mt-2 leading-7 text-ink/74 dark:text-paper/74">{{ project.problem }}</p></article>
+      <article class="card"><h2 class="card-title">Solution</h2><p class="mt-2 leading-7 text-ink/74 dark:text-paper/74">{{ project.solution }}</p></article>
+      <article class="card"><h2 class="card-title">Impact</h2><p class="mt-2 leading-7 text-ink/74 dark:text-paper/74">{{ project.impact }}</p></article>
+      <article class="card"><h2 class="card-title">Challenges</h2><p class="mt-2 leading-7 text-ink/74 dark:text-paper/74">{{ project.challenges }}</p></article>
+      <article class="card"><h2 class="card-title">Key learnings</h2><p class="mt-2 leading-7 text-ink/74 dark:text-paper/74">{{ project.learnings }}</p></article>
+      <article class="card">
+        <h2 class="card-title">Technologies</h2>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {% for tech in project.technologies %}
+          <span class="tag">{{ tech }}</span>
+          {% endfor %}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

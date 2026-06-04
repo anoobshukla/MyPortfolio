@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="GCP ETL pipeline diagram">
+  <rect width="900" height="520" fill="#101418"/>
+  <path d="M90 260h170M340 260h170M590 260h170" stroke="#1d8a8a" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#f7f4ef" opacity=".95">
+    <rect x="70" y="175" width="210" height="170" rx="18"/>
+    <rect x="345" y="175" width="210" height="170" rx="18"/>
+    <rect x="620" y="175" width="210" height="170" rx="18"/>
+  </g>
+  <g fill="#101418" font-family="Arial" font-size="34" font-weight="700">
+    <text x="122" y="270">Extract</text>
+    <text x="380" y="270">Mask PII</text>
+    <text x="675" y="270">BigQuery</text>
+  </g>
+  <circle cx="450" cy="90" r="36" fill="#c67b35"/>
+  <path d="M160 410c130 45 360 45 580 0" fill="none" stroke="#62705a" stroke-width="10" stroke-linecap="round"/>
+</svg>

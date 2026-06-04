@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ profile.name }}",
+  "jobTitle": "Software Engineer",
+  "email": "{{ profile.email }}",
+  "url": "https://anoop-shukla.com",
+  "sameAs": ["{{ profile.github }}", "{{ profile.linkedin }}"],
+  "knowsAbout": {{ stack|tojson }}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="relative min-h-[92vh] overflow-hidden pt-16">
+  <img src="/static/images/portfolio-hero.png" alt="Abstract backend and data engineering workspace" class="absolute inset-0 h-full w-full object-cover" />
+  <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/88 to-ink/28"></div>
+  <div class="section-shell relative z-10 flex min-h-[calc(92vh-64px)] items-center py-16 text-paper">
+    <div class="max-w-3xl animate-rise">
+      <p class="mb-5 inline-flex rounded-full border border-paper/20 bg-paper/10 px-4 py-2 text-sm text-paper/82 backdrop-blur">
+        Python • FastAPI • Data Pipelines • Automation • AI-ready Systems
+      </p>
+      <h1 class="text-balance text-4xl font-black leading-tight tracking-tight sm:text-6xl lg:text-7xl">{{ profile.headline }}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-paper/78">{{ profile.subheadline }}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#projects" class="button-primary">View projects</a>
+        <a href="#contact" class="button-secondary text-paper">Hire / collaborate</a>
+        <a href="{{ profile.resume_url }}" class="button-ghost text-paper" download>Download resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-shell grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4" aria-label="Career metrics">
+  {% for stat in stats %}
+  <article class="metric-card">
+    <strong>{{ stat.value }}</strong>
+    <span>{{ stat.label }}</span>
+  </article>
+  {% endfor %}
+</section>
+
+<section id="about" class="section-shell grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+  <div>
+    <p class="eyebrow">About me</p>
+    <h2 class="section-title">Backend depth, data automation mindset, product-friendly delivery.</h2>
+  </div>
+  <div class="space-y-6 text-lg leading-8 text-ink/76 dark:text-paper/76">
+    <p>{{ profile.long_bio }}</p>
+    <div class="rounded-lg border border-ink/10 bg-white/55 p-6 shadow-soft dark:border-paper/10 dark:bg-white/5">
+      <p class="text-base font-semibold text-ink dark:text-paper">Elevator pitch</p>
+      <p class="mt-2">{{ profile.elevator_pitch }}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {% for role in profile.roles %}
+      <span class="tag">{{ role }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="bg-white/54 py-16 dark:bg-white/[0.03]">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title">Strong where recruiters need proof.</h2>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {% for group in skills %}
+      <article class="card">
+        <h3 class="card-title">{{ group.title }}</h3>
+        <ul class="mt-4 space-y-2 text-sm text-ink/70 dark:text-paper/70">
+          {% for item in group["items"] %}
+          <li>• {{ item }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="mt-8 rounded-lg border border-ink/10 p-5 dark:border-paper/10">
+      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-signal">Technical stack</p>
+      <div class="flex flex-wrap gap-2">
+        {% for item in stack %}
+        <span class="stack-pill">{{ item }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section-shell py-16">
+  <div class="section-heading">
+    <p class="eyebrow">Experience</p>
+    <h2 class="section-title">Production work across APIs, cloud data, scraping, and telemetry.</h2>
+  </div>
+  <div class="mt-10 space-y-5">
+    {% for item in experience %}
+    <article class="timeline-card">
+      <div>
+        <p class="text-sm font-semibold text-signal">{{ item.period }}</p>
+        <h3 class="mt-2 text-2xl font-bold">{{ item.role }}</h3>
+        <p class="text-ink/64 dark:text-paper/64">{{ item.company }} • {{ item.location }}</p>
+      </div>
+      <div>
+        <p class="leading-7 text-ink/76 dark:text-paper/76">{{ item.summary }}</p>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-ink/70 dark:text-paper/70">
+          {% for bullet in item.bullets %}
+          <li>• {{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {% for tag in item.tags %}
+          <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="projects" class="bg-ink py-16 text-paper">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow text-ember">Featured projects</p>
+      <h2 class="section-title">Case studies shaped for engineering managers.</h2>
+    </div>
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      {% for project in featured_projects %}
+      {% include "partials/project_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="all-projects" class="section-shell py-16">
+  <div class="section-heading">
+    <p class="eyebrow">All projects</p>
+    <h2 class="section-title">Search by problem, technology, or category.</h2>
+  </div>
+  <div class="mt-6 flex flex-col gap-3 md:flex-row">
+    <input class="search-input" data-project-search type="search" placeholder="Search projects, tech, impact..." aria-label="Search projects" />
+    <select class="search-input md:max-w-xs" data-project-filter aria-label="Filter projects by category">
+      <option value="all">All categories</option>
+      {% for category in projects | map(attribute="category") | unique %}
+      <option value="{{ category }}">{{ category }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-project-grid>
+    {% for project in projects %}
+    <article class="card project-filter-card" data-category="{{ project.category }}" data-search="{{ project.title }} {{ project.category }} {{ project.problem }} {{ project.solution }} {{ project.technologies | join(' ') }}">
+      <img src="{{ project.image }}" alt="{{ project.title }} visual" class="mb-5 h-36 w-full rounded-md object-cover" />
+      <p class="text-sm font-semibold text-signal">{{ project.category }}</p>
+      <h3 class="mt-2 text-xl font-bold">{{ project.title }}</h3>
+      <p class="mt-3 text-sm leading-6 text-ink/70 dark:text-paper/70">{{ project.problem }}</p>
+      <a class="mt-5 inline-flex text-sm font-semibold text-signal" href="/projects/{{ project.slug }}">Read case study →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bg-white/54 py-16 dark:bg-white/[0.03]">
+  <div class="section-shell grid gap-8 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Achievements</p>
+      <h2 class="section-title">Signals that compensate for a non-traditional domain path.</h2>
+      <p class="mt-4 leading-7 text-ink/72 dark:text-paper/72">{{ profile.recruiter_summary }}</p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {% for item in achievements %}
+      <article class="card">
+        <h3 class="card-title">{{ item.title }}</h3>
+        <p class="mt-2 text-sm leading-6 text-ink/70 dark:text-paper/70">{{ item.detail }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="credentials" class="section-shell grid gap-8 py-16 lg:grid-cols-2">
+  <div>
+    <p class="eyebrow">Education</p>
+    <div class="mt-5 space-y-4">
+      {% for item in education %}
+      <article class="card">
+        <h3 class="card-title">{{ item.degree }}</h3>
+        <p class="mt-2 text-ink/70 dark:text-paper/70">{{ item.school }}</p>
+        <p class="mt-1 text-sm text-signal">{{ item.period }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <p class="eyebrow">Certifications</p>
+    <div class="mt-5 space-y-4">
+      {% for item in certifications %}
+      <article class="card">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="card-title">{{ item.title }}</h3>
+          <span class="tag">{{ item.status }}</span>
+        </div>
+        <p class="mt-2 text-sm text-ink/70 dark:text-paper/70">{{ item.issuer }} • {{ item.detail }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="github" class="section-shell py-16">
+  <div class="section-heading">
+    <p class="eyebrow">GitHub activity</p>
+    <h2 class="section-title">A living signal for recruiters.</h2>
+  </div>
+  <div class="mt-8 grid gap-5 lg:grid-cols-2">
+    <img class="github-card" src="https://github-readme-stats.vercel.app/api?username={{ profile.github_username }}&show_icons=true&theme=transparent&hide_border=true" alt="GitHub stats for {{ profile.name }}" loading="lazy" />
+    <img class="github-card" src="https://github-readme-stats.vercel.app/api/top-langs/?username={{ profile.github_username }}&layout=compact&theme=transparent&hide_border=true" alt="Top GitHub languages for {{ profile.name }}" loading="lazy" />
+  </div>
+</section>
+
+<section id="blog" class="bg-white/54 py-16 dark:bg-white/[0.03]">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Blog CMS</p>
+      <h2 class="section-title">Writing topics that make your engineering judgment visible.</h2>
+    </div>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {% for post in blog_posts %}
+      <article class="card">
+        <p class="text-sm font-semibold text-signal">{{ post.date }}</p>
+        <h3 class="mt-3 text-xl font-bold">{{ post.title }}</h3>
+        <p class="mt-3 text-sm leading-6 text-ink/70 dark:text-paper/70">{{ post.excerpt }}</p>
+        <a class="mt-5 inline-flex text-sm font-semibold text-signal" href="/blog/{{ post.slug }}">Read article →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="section-shell py-16">
+  <div class="section-heading">
+    <p class="eyebrow">Testimonials</p>
+    <h2 class="section-title">Ready for manager, mentor, and client quotes.</h2>
+  </div>
+  <div class="mt-8 grid gap-5 md:grid-cols-2">
+    {% for item in testimonials %}
+    <blockquote class="card">
+      <p class="text-lg leading-8">“{{ item.quote }}”</p>
+      <footer class="mt-5 text-sm text-ink/64 dark:text-paper/64">{{ item.name }} • {{ item.role }}</footer>
+    </blockquote>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="contact" class="bg-ink py-16 text-paper">
+  <div class="section-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+    <div>
+      <p class="eyebrow text-ember">Contact</p>
+      <h2 class="section-title">{{ profile.cta }}</h2>
+      <p class="mt-4 leading-7 text-paper/72">{{ profile.short_bio }}</p>
+      <div class="mt-6 space-y-2 text-paper/78">
+        <p>Email: <a class="underline" href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+        <p>Phone: <a class="underline" href="tel:{{ profile.phone }}">{{ profile.phone }}</a></p>
+      </div>
+      <form class="mt-8 flex max-w-md gap-2" data-newsletter>
+        <input class="newsletter-input" type="email" placeholder="Newsletter email" aria-label="Newsletter email" required />
+        <button class="button-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+    <form class="contact-form" data-contact-form>
+      <label>Name<input name="name" required /></label>
+      <label>Email<input name="email" type="email" required /></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="button-primary w-full justify-center" type="submit">Send message</button>
+      <p class="text-sm text-paper/70" data-contact-status aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

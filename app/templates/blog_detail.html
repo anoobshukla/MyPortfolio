@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Blog{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+
+{% block content %}
+<article class="section-shell min-h-screen max-w-3xl py-28">
+  <a class="nav-link" href="/#blog">← Back to blog</a>
+  <p class="eyebrow mt-8">{{ post.date }}</p>
+  <h1 class="section-title mt-3">{{ post.title }}</h1>
+  <div class="mt-4 flex flex-wrap gap-2">
+    {% for tag in post.tags %}
+    <span class="tag">{{ tag }}</span>
+    {% endfor %}
+  </div>
+  <div class="prose-body mt-10">
+    {% for paragraph in post.body %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}
